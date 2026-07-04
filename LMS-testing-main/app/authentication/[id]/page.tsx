@@ -9,8 +9,8 @@ export default function UpdateUser() {
   const [data, setData] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  // const api = process.env.NEXT_PUBLIC_BASE_URL || "https://cybrom.com"
-  const api = "http://localhost:3000" 
+  const api = process.env.NEXT_PUBLIC_BASE_URL || "https://cybrom.com"
+  // const api = "http://localhost:3000" 
   const params = useParams();
   const id = params.id as string;
   const loadData = async () => {
