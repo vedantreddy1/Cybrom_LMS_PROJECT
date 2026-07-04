@@ -42,8 +42,8 @@ export function SignUpForm(
     },
   });
 
-  // const api = process.env.NEXT_PUBLIC_BASE_URL || "https://cybrom.com"
-  const api = "http://localhost:3000";
+  const api = process.env.NEXT_PUBLIC_BASE_URL || "https://cybrom.com"
+  // const api = "http://localhost:3000";
   const router = useRouter();
   const [loading, setLoading] = useState(false);
 
