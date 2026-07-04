@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
 
   // Use a dedicated build directory (avoids Windows permission/lock issues on `.next`)
-  distDir: ".next16",
+  // distDir: ".next16",
 
   // Enable gzip + brotli
   compress: true,
