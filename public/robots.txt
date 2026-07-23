@@ -1,0 +1,12 @@
+# *
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /authentication
+
+# Host
+Host: https://cybrom.com
+
+# Sitemaps
+Sitemap: https://cybrom.com/sitemap.xml

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="465.641" height="456.93" viewBox="0 0 465.641 456.93">
+  <defs>
+    <radialGradient id="radial-gradient" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#f5e4ff"/>
+      <stop offset="1" stop-color="#ecf"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient" x1="1" y1="0.441" x2="-0.1" y2="0.72" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#c97fee"/>
+      <stop offset="0.489" stop-color="#ecc7ff"/>
+      <stop offset="1" stop-color="#da98fa"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-2" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#e4ecff"/>
+      <stop offset="1" stop-color="#bfd0ff"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-3" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#e4ffea"/>
+      <stop offset="1" stop-color="#ceffcc"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-4" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#ffe6e4"/>
+      <stop offset="1" stop-color="#ffbdbd"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-5" cx="0.5" cy="0.5" r="0.5" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#fffae4"/>
+      <stop offset="1" stop-color="#ffe8b4"/>
+    </radialGradient>
+  </defs>
+  <g id="Group_332439" data-name="Group 332439" transform="translate(0)">
+    <g id="Ellipse_3096" data-name="Ellipse 3096" transform="translate(9.828 23.509)" fill="none" stroke="#9e7900" stroke-linecap="round" stroke-width="2" stroke-dasharray="8 10">
+      <circle cx="216.711" cy="216.711" r="216.711" stroke="none"/>
+      <circle cx="216.711" cy="216.711" r="215.711" fill="none"/>
+    </g>
+    <g id="Ellipse_3097" data-name="Ellipse 3097" transform="translate(0 13.681)" fill="none" stroke="#9e7900" stroke-linecap="round" stroke-width="2" stroke-dasharray="8 10" opacity="0.4">
+      <circle cx="216.711" cy="216.711" r="216.711" stroke="none"/>
+      <circle cx="216.711" cy="216.711" r="215.711" fill="none"/>
+    </g>
+    <g id="Ellipse_3098" data-name="Ellipse 3098" transform="translate(19.656 23.509)" fill="none" stroke="#9e7900" stroke-linecap="round" stroke-width="2" stroke-dasharray="8 10" opacity="0.4">
+      <circle cx="216.711" cy="216.711" r="216.711" stroke="none"/>
+      <circle cx="216.711" cy="216.711" r="215.711" fill="none"/>
+    </g>
+    <g id="Group_5" data-name="Group 5" transform="translate(29.033 78.488) rotate(11)">
+      <rect id="Rectangle_23702" data-name="Rectangle 23702" width="49.141" height="49.141" rx="8" transform="translate(0 0)" fill="url(#radial-gradient)"/>
+      <path id="Path_231913" data-name="Path 231913" d="M18.012,23.588,16.243,18h-8.9L5.576,23.588H0L8.614,0H14.94l8.647,23.588Zm-3-9.769q-2.454-7.6-2.763-8.6T11.8,3.647Q11.251,5.7,8.647,13.818Z" transform="translate(12.485 13.101)" fill="url(#linear-gradient)"/>
+    </g>
+    <g id="Group_6" data-name="Group 6" transform="translate(259.677 0) rotate(7)">
+      <rect id="Rectangle_23703" data-name="Rectangle 23703" width="49.141" height="49.141" rx="8" transform="translate(0 0)" fill="url(#radial-gradient-2)"/>
+      <g id="noun-fast-7697295" transform="translate(13.104 9.009)">
+        <path id="Path_231914" data-name="Path 231914" d="M22.749,14.154a1.7,1.7,0,0,0-1.521-.934H13.788l.675-11.412A1.706,1.706,0,0,0,11.383.7L.329,15.84a1.707,1.707,0,0,0,1.379,2.712h7.36L8.391,30.07a1.7,1.7,0,0,0,1.125,1.7,1.737,1.737,0,0,0,.583.1,1.69,1.69,0,0,0,1.37-.7L22.6,15.934a1.7,1.7,0,0,0,.145-1.778Z" transform="translate(0 0)" fill="#819ae1"/>
+      </g>
+    </g>
+    <g id="Group_7" data-name="Group 7" transform="matrix(0.883, 0.469, -0.469, 0.883, 32.898, 312.804)">
+      <rect id="Rectangle_23704" data-name="Rectangle 23704" width="49.141" height="49.141" rx="8" transform="translate(0 0)" fill="url(#radial-gradient-3)"/>
+      <g id="Group_305657" data-name="Group 305657" transform="translate(9.664 13.104)">
+        <path id="Path_231907" data-name="Path 231907" d="M8.435,6.4a3.789,3.789,0,1,0-5.484,0A5.691,5.691,0,0,0,0,11.386v.949a.952.952,0,0,0,.949.949h9.489a.952.952,0,0,0,.949-.949v-.949A5.69,5.69,0,0,0,8.435,6.4Z" transform="translate(9.213 5.415)" fill="#53be51"/>
+        <path id="Path_231909" data-name="Path 231909" d="M28.88,17.093H3.727V2.92a.956.956,0,0,1,.932-.973h20.5a.956.956,0,0,1,.932.973V17.288a.933.933,0,1,0,1.863,0V2.92A2.868,2.868,0,0,0,25.154,0H4.658A2.868,2.868,0,0,0,1.863,2.92V17.093H.932A.956.956,0,0,0,0,18.066v1.946a2.868,2.868,0,0,0,2.795,2.92H27.017a2.868,2.868,0,0,0,2.795-2.92V18.066A.956.956,0,0,0,28.88,17.093Z" transform="translate(0 0)" fill="#53be51"/>
+      </g>
+    </g>
+    <g id="Group_8" data-name="Group 8" transform="translate(349.68 379.675) rotate(-11)">
+      <rect id="Rectangle_23706" data-name="Rectangle 23706" width="49.141" height="49.141" rx="8" fill="url(#radial-gradient-4)"/>
+      <path id="Path_53197" data-name="Path 53197" d="M12.5,0h0a1.666,1.666,0,0,1,1.18.5L24.026,10.8a1.9,1.9,0,0,1,.545,1.337v10.6a1.782,1.782,0,0,1-1.724,1.832H15.253a.948.948,0,0,1-.917-.974V18.927a1.99,1.99,0,0,0-.535-1.372,1.762,1.762,0,0,0-1.458-.561,2,2,0,0,0-1.66,2.082V23.6a.948.948,0,0,1-.917.974H1.725A1.783,1.783,0,0,1,0,22.739V12.15a1.887,1.887,0,0,1,.57-1.361L11.344.471A1.665,1.665,0,0,1,12.5,0Z" transform="translate(12.285 12.285)" fill="#ec9c9c"/>
+    </g>
+    <g id="Group_9" data-name="Group 9" transform="translate(416.619 158.466) rotate(4)">
+      <g id="Group_305659" data-name="Group 305659" transform="translate(0 0)">
+        <rect id="Rectangle_23705" data-name="Rectangle 23705" width="49.141" height="49.141" rx="8" fill="url(#radial-gradient-5)"/>
+      </g>
+      <g id="noun-star-7925474" transform="translate(9.245 10.235)">
+        <path id="Path_232006" data-name="Path 232006" d="M23.57,29.484a2.165,2.165,0,0,1-1.006-.25l-6.632-3.488a1.163,1.163,0,0,0-1.083,0L8.216,29.234a2.157,2.157,0,0,1-3.13-2.273l1.267-7.386a1.166,1.166,0,0,0-.335-1.03L.653,13.315a2.156,2.156,0,0,1,1.2-3.678L9.264,8.559a1.167,1.167,0,0,0,.877-.636L13.456,1.2a2.157,2.157,0,0,1,3.868,0l3.316,6.72a1.161,1.161,0,0,0,.877.636l7.416,1.078a2.156,2.156,0,0,1,1.195,3.678l-5.367,5.231a1.166,1.166,0,0,0-.335,1.03l1.267,7.386a2.16,2.16,0,0,1-2.123,2.522Z" transform="translate(0 0)" fill="#ddb75d"/>
+      </g>
+    </g>
+  </g>
+</svg>
