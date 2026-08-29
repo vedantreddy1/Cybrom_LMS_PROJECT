@@ -48,18 +48,25 @@ export default function SelectedModuleDetails({
           </div>
 
           <h2 className="mt-4 text-2xl font-bold leading-tight">
-            {module.title}
+            {module.mainHeading}
           </h2>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            <span className="rounded-full bg-white/15 px-3 py-1 text-sm">
+            {/* <span className="rounded-full bg-white/15 px-3 py-1 text-sm">
               ⏰ {module.duration?.value || 0} {module.duration?.unit || ""}
-            </span>
+            </span> */}
 
-            <span className="rounded-full bg-white/15 px-3 py-1 text-sm">
+            {/* <span className="rounded-full bg-white/15 px-3 py-1 text-sm">
               🚀 Job Ready Training
-            </span>
+            </span>*/}
           </div>
+          {/* {module.mainHeading && (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <span className="rounded-full bg-white/15 px-3 py-1 text-sm font-medium backdrop-blur-sm">
+                {module.mainHeading}
+              </span>
+            </div>
+          )} */}
 
           {module.shortDescription && (
             <p className="mt-4 text-sm leading-6 text-white/90">
@@ -71,7 +78,11 @@ export default function SelectedModuleDetails({
       {/* WHAT YOU'LL LEARN */}
       {module.technologies?.length > 0 && (
         <MasterGrid
-          title="What You'll Learn"
+          title={
+            module.topics?.length
+              ? "Technologies You'll Master"
+              : "What You'll Learn"
+          }
           items={[...(module.technologies || []), ...(module.topics || [])]}
         />
       )}
@@ -82,9 +93,9 @@ export default function SelectedModuleDetails({
       )}
 
       {/* PROJECTS */}
-      {module.projects?.length > 0 && (
+      {/* {module.projects?.length > 0 && (
         <ProjectsSection projects={module.projects} />
-      )}
+      )} */}
 
       {/* CAREERS */}
       {/* {module.careerOutcomes?.length > 0 && (

@@ -7,11 +7,19 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import CourseTable from "@/components/CourseDetails/CourseTable";
 import { toast } from "sonner"; // if you're using sonner for notifications
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function CourseListPage() {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string>("");
+  const [subprogramFilter, setSubprogramFilter] = useState("all");
 
   const fetchCourses = async () => {
     try {
@@ -21,18 +29,30 @@ export default function CourseListPage() {
         _id: c._id,
         title: c.title,
         programTitle: c.program?.title || "—",
+        subprogramTitle: c.subprogramTitle ,
         type: c.type || "—",
         duration: c.duration || "—",
       }));
       setData(mapped);
+       console.log(mapped);
     } catch (err: any) {
       setError(err.message || "Failed to load courses");
     } finally {
       setLoading(false);
     }
   };
-
-  
+ 
+ const subprograms = [
+   "all",
+   ...Array.from(
+     new Set(data.map((item) => item.subprogramTitle).filter(Boolean)),
+   ),
+ ];
+  const filteredData = data.filter((item) => {
+    return (
+      subprogramFilter === "all" || item.subprogramTitle === subprogramFilter
+    );
+  });
 
   useEffect(() => {
     fetchCourses();
@@ -67,7 +87,28 @@ export default function CourseListPage() {
           No courses found. Click “Create Course” to add one.
         </div>
       ) : (
-        <CourseTable data={data}  />
+        <div>
+          <Select
+            value={subprogramFilter}
+            onValueChange={(value) => {
+              console.log("Selected", value);
+              setSubprogramFilter(value);
+            }}
+          >
+            <SelectTrigger className="w-[220px]">
+              <SelectValue placeholder="All Subprograms" />
+            </SelectTrigger>
+
+            <SelectContent>
+              {subprograms.map((sub) => (
+                <SelectItem key={sub} value={sub}>
+                  {sub === "all" ? "All Subprograms" : sub}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <CourseTable data={filteredData} />
+        </div>
       )}
     </div>
   );

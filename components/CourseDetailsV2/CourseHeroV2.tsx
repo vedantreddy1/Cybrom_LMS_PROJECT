@@ -1,102 +1,250 @@
+
+
+"use client";
+
 interface CourseHeroV2Props {
   title: string;
   description: string;
   imageURL?: string;
-  imageBanner?:string
-
   duration?: string;
   projectsCount?: number;
 }
+
 export const CourseHeroV2 = ({
   title,
   description,
   imageURL,
-  imageBanner,
   duration,
-  projectsCount,
+  projectsCount = 0,
 }: CourseHeroV2Props) => {
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B1026] via-[#101B45] to-[#1A2B6B] text-white">
-      <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-orange-500/20 blur-[120px]" />
+    <section
+      className="
+        relative
+        min-h-[340px]
+        overflow-hidden
+        rounded-[24px]
+        bg-transparent
+        text-white
+        sm:min-h-[370px]
+        lg:min-h-[410px]
+        lg:rounded-[32px]
+      "
+    >
+      {/* =====================================================
+          SUBTLE HERO GLOW
+          The actual course banner/artwork is handled by
+          CourseUIV2, so this component stays content-focused.
+          ===================================================== */}
+      {/* <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          -right-32
+          -top-32
+          h-[360px]
+          w-[360px]
+          rounded-full
+          bg-[#24378A]/25
+          blur-[100px]
+        "
+      /> */}
 
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-400/20 blur-[120px]" />
-      {/* <div className="grid lg:grid-cols-2 gap-10 p-10"> */}
-      {/* <div className="grid lg:grid-cols-2 gap-10 items-center px-8 py-6"> */}
-      {/* <div className="grid lg:grid-cols-2 gap-8 items-center px-8 py-5"> */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute
+          -bottom-40
+          left-1/3
+          h-[300px]
+          w-[300px]
+          rounded-full
+          bg-[#4B5FC4]/10
+          blur-[100px]
+        "
+      />
+
+      {/* =====================================================
+          CONTENT
+          ===================================================== */}
       <div
         className="
-  grid
-  lg:grid-cols-2
-  gap-6
-  items-center
-  px-4
-  py-5
-  lg:px-8
-  "
+          relative
+          z-10
+          flex
+          min-h-[340px]
+          flex-col
+          justify-center
+          px-5
+          py-8
+          sm:min-h-[370px]
+          sm:px-8
+          sm:py-10
+          lg:min-h-[410px]
+          lg:px-11
+          lg:py-12
+        "
       >
-        <div className="space-y-4">
-          <h1 className="text-3xl lg:text-4xl font-bold leading-tight">
+        {/* Badge */}
+        <div className="mb-4 w-fit sm:mb-5">
+          <span
+            className="
+              inline-flex
+              items-center
+              gap-2
+              rounded-full
+              border
+              border-white/15
+              bg-white/[0.07]
+              px-3.5
+              py-1.5
+              text-xs
+              font-medium
+              text-white/90
+              shadow-sm
+              backdrop-blur-md
+              sm:px-4
+              sm:py-2
+              sm:text-sm
+            "
+          >
+            <span aria-hidden="true">🚀</span>
+            Job Ready Training
+          </span>
+        </div>
+
+        {/* Title + description */}
+        <div className="max-w-[680px]">
+          <h1
+            className="
+              text-[26px]
+              font-extrabold
+              leading-[1.08]
+              tracking-tight
+              text-white
+              sm:text-4xl
+              lg:text-[40px]
+              xl:text-[44px]
+            "
+          >
             {title}
           </h1>
 
-          <p className="text-sm lg:text-base text-white/80 max-w-xl">
+          <p
+            className="
+              mt-4
+              max-w-[620px]
+              text-sm
+              leading-6
+              text-white/75
+              sm:mt-5
+              sm:text-base
+              sm:leading-7
+              lg:text-lg
+            "
+          >
             {description}
           </p>
+        </div>
 
-          {/* <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 "> */}
-          {/* <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mt-4"> */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
-            {/* <div className="rounded-xl bg-white/10 backdrop-blur p-3"> */}
-            <div className="rounded-xl bg-white/10 backdrop-blur p-3">
-              <div className="text-xl">⭐</div>
-              <div className="mt-2 text-lg font-semibold">4.9</div>
-              <div className="text-sm text-white/70">Rating</div>
+        {/* =================================================
+            STATS
+            ================================================= */}
+        <div
+          className="
+            mt-6
+            grid
+            max-w-[680px]
+            grid-cols-2
+            gap-2.5
+            sm:mt-7
+            sm:grid-cols-3
+            sm:gap-3
+          "
+        >
+          {/* Rating */}
+          <div
+            className="
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.07]
+              px-3
+              py-3
+              shadow-[0_10px_30px_rgba(0,0,0,0.12)]
+              backdrop-blur-md
+              sm:px-4
+              sm:py-3.5
+            "
+          >
+            <div className="text-base sm:text-lg font-bold" aria-hidden="true">
+              ⭐ 4.8 Rating
             </div>
 
-            {/* <div className="rounded-xl bg-white/10 backdrop-blur p-3"> */}
-            <div className="rounded-xl bg-white/10 backdrop-blur p-3">
-              <div className="text-xl">⏰</div>
-              <div className="mt-2 text-lg font-semibold">
-                { "100 hrs"}
-              </div>
-              <div className="text-sm text-white/70">Duration</div>
+            {/* <div className="mt-1 text-base font-bold sm:text-lg">4.5/5</div>
+
+            <div className="text-[11px] text-white/55 sm:text-xs">Rating</div> */}
+          </div>
+
+          {/* Projects */}
+          <div
+            className="
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.07]
+              px-3
+              py-3
+              shadow-[0_10px_30px_rgba(0,0,0,0.12)]
+              backdrop-blur-md
+              sm:px-4
+              sm:py-3.5
+            "
+          >
+            <div className="text-base sm:text-lg" aria-hidden="true">
+              📁 {projectsCount} Projects
             </div>
 
-            {/* <div className="rounded-xl bg-white/10 backdrop-blur p-3"> */}
-            <div className="rounded-xl bg-white/10 backdrop-blur p-3">
-              <div className="text-xl">📁</div>
-              <div className="mt-2 text-lg font-semibold">
-                {projectsCount || 0}
-              </div>
-              <div className="text-sm text-white/70">Projects</div>
+            {/* <div className="mt-1 text-base font-bold sm:text-lg">
+              {projectsCount}
             </div>
 
-            {/* <div className="rounded-xl bg-white/10 backdrop-blur p-3"> */}
-            <div className="rounded-xl bg-white/10 backdrop-blur p-3">
-              <div className="text-xl">🎯</div>
-              <div className="mt-2 text-lg font-semibold">100%</div>
-              <div className="text-sm text-white/70">Placement Support</div>
+            <div className="text-[11px] text-white/55 sm:text-xs">Projects</div> */}
+          </div>
+
+          {/* Duration / Placement */}
+          <div
+            className="
+              col-span-2
+              rounded-2xl
+              border
+              border-white/10
+              bg-white/[0.07]
+              px-3
+              py-3
+              shadow-[0_10px_30px_rgba(0,0,0,0.12)]
+              backdrop-blur-md
+              sm:col-span-1
+              sm:px-4
+              sm:py-3.5
+            "
+          >
+            <div className="text-base sm:text-lg font-bold" aria-hidden="true">
+              ⏱️ {"Flexible"}
             </div>
+
+            {/* <div className="mt-1 truncate text-base font-bold sm:text-lg">
+              {"Flexible"}
+            </div> */}
+
+            {/* <div className="text-[11px] text-white/55 sm:text-xs">
+              Course Duration
+            </div> */}
           </div>
         </div>
-        {/* <div className="flex justify-center"> */}
-        <div className="order-first lg:order-last flex justify-center">
-          {(imageBanner || imageURL) && (
-            <img
-              src={imageBanner || imageURL}
-              alt={title}
-              className="
-      w-full
-      max-h-[220px]
-      rounded-xl
-      mx-auto
-      object-contain
-      drop-shadow-2xl
-    "
-            />
-          )}
-        </div>
       </div>
-    </div>
+    </section>
   );
 };

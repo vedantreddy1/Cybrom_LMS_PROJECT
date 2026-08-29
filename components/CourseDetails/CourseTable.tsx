@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ColumnDef } from "@tanstack/react-table";
 import { DataTable } from "@/components/ui/data-table";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,9 @@ export default function CourseTable({ data }: { data: CourseTableItem[] }) {
   const [rows, setRows] = useState<CourseTableItem[]>(data ?? []);
 
 
-
+useEffect(() => {
+  setRows(data ?? []);
+}, [data]);
 const handleDelete = async (id: string) => {
   const result = await Swal.fire({
     title: "Are you sure?",

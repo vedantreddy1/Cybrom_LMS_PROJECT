@@ -5,8 +5,60 @@ import mongoose from "mongoose";
 
 export async function GET() {
   await ensureDb();
-  const courses = await CourseSchema.find();
-  return NextResponse.json(courses);
+  const courses = await CourseSchema.find().populate("program" , "title subprograms");
+ const result = courses.map((course) => {
+   const program: any = course.program;
+
+   let subprogramTitle = "";
+
+  //  for (const sub of program.subprograms) {
+  //    if (
+  //      sub.types.some(
+  //        (t: any) => t.slug === course.type || t.urlslug === course.type,
+  //      )
+  //    ) {
+  //      subprogramTitle = sub.title;
+  //      break;
+  //    }
+  //  }
+const dataScienceTypes = [
+  "full-stack-data-science-with-ai-course",
+  "full-stack-data-science-gen-ai-course",
+];
+
+if (dataScienceTypes.includes(course.type)) {
+  subprogramTitle = "Data Science";
+} else {
+  for (const sub of program.subprograms) {
+    const match = sub.types.find(
+      (t: any) => t.slug === course.type || t.urlslug === course.type,
+    );
+
+    if (match) {
+      subprogramTitle = sub.title;
+      break;
+    }
+  }
+}
+   return {
+     ...course.toObject(),
+     programTitle: program.title,
+     subprogramTitle,
+   };
+ });
+
+  return NextResponse.json(result);
+  //  const courses = await CourseSchema.find()
+  //    .populate("program", "title slug")
+  //    .populate({
+  //      path: "typeId",
+  //      select: "title slug subProgram",
+  //      populate: {
+  //        path: "subProgram",
+  //        select: "title slug",
+  //      },
+  //    });
+  // return NextResponse.json(courses);
 }
 
 export async function POST(req: NextRequest) {

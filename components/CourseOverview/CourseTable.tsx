@@ -31,8 +31,11 @@ export interface CourseTableItem {
   title: string;
   programTitle?: string;
   /** Course type label (preferred). Some legacy maps use `typeTitle`. */
-  type?: string;
+  type: string;
   typeTitle?: string;
+  // programTitle?: string;
+  subprogramTitle?: string;
+  slug: string;
   duration?: {
     course: string;
     internship: string;

@@ -7,20 +7,63 @@ import { cn } from "@/lib/utils"
 
 const MOVEMENT_DAMPING = 1400
 
+// const GLOBE_CONFIG: COBEOptions = {
+//   width: 800,
+//   height: 800,
+//   devicePixelRatio: 2, // 2
+//   onRender: () => {},
+//   phi: 0,
+//   theta: 0.3,
+//   dark: 0,
+//   diffuse: 0.4,
+//   mapSamples: 8000, // 16000
+//   mapBrightness: 1.2,
+//   baseColor: [0.9529, 0.9373, 0.9255],
+//   markerColor: [251 / 255, 100 / 255, 21 / 255],
+//   glowColor: [0.4, 0.6, 0.7],
+//   markers: [
+//     { location: [14.5995, 120.9842], size: 0.03 },
+//     { location: [19.076, 72.8777], size: 0.1 },
+//     { location: [23.8103, 90.4125], size: 0.05 },
+//     { location: [30.0444, 31.2357], size: 0.07 },
+//     { location: [39.9042, 116.4074], size: 0.08 },
+//     { location: [-23.5505, -46.6333], size: 0.1 },
+//     { location: [19.4326, -99.1332], size: 0.1 },
+//     { location: [40.7128, -74.006], size: 0.1 },
+//     { location: [34.6937, 135.5022], size: 0.05 },
+//     { location: [41.0082, 28.9784], size: 0.06 },
+//   ],
+// }
 const GLOBE_CONFIG: COBEOptions = {
   width: 800,
   height: 800,
-  devicePixelRatio: 2, // 2
+  devicePixelRatio: 2,
+
   onRender: () => {},
+
   phi: 0,
   theta: 0.3,
-  dark: 0,
-  diffuse: 0.4,
-  mapSamples: 8000, // 16000
-  mapBrightness: 1.2,
-  baseColor: [0.9529, 0.9373, 0.9255],
-  markerColor: [251 / 255, 100 / 255, 21 / 255],
-  glowColor: [0.4, 0.6, 0.7],
+
+  // Don't make it black
+  dark: 0.85,
+
+  // More visible surface
+  diffuse: 0.8,
+
+  mapSamples: 12000,
+
+  // Brightness of the map
+  mapBrightness: 2.2,
+
+  // 🌐 Soft blue/cyan globe surface
+  baseColor: [0.18, 0.55, 0.75],
+
+  // ✨ AI cyan nodes
+  markerColor: [0.0, 0.95, 1.0],
+
+  // 🔵 Blue/cyan atmospheric glow
+  glowColor: [0.05, 0.55, 1.0],
+
   markers: [
     { location: [14.5995, 120.9842], size: 0.03 },
     { location: [19.076, 72.8777], size: 0.1 },
@@ -34,7 +77,6 @@ const GLOBE_CONFIG: COBEOptions = {
     { location: [41.0082, 28.9784], size: 0.06 },
   ],
 }
-
 export default function Globe({
   className,
   config = GLOBE_CONFIG,

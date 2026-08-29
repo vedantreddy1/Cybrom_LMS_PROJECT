@@ -24,7 +24,7 @@ export default function HeroTable({ data }: { data: Hero[] }) {
 
   const handleDelete = async (id: string) => {
     try {
-      const res = await fetch(`/api/hero/${id}`, { method: "DELETE" });
+      const res = await fetch(`/api/homepage/hero/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error();
       toast.success("Hero deleted");
       router.refresh();

@@ -15,27 +15,67 @@ interface Career {
   description: string;
   imageTop: string;
   imageBottom: string;
+  slug: string;
+  role: string;
 }
 
 export default function CareerFormPage() {
-  const [sections, setSections] = useState<Career[]>([
-    { title: "", description: "", imageTop: "", imageBottom: "" },
-  ]);
+
+  const emptyCareer: Career = {
+    title: "",
+    description: "",
+    imageTop: "",
+    imageBottom: "",
+    slug: "",
+    role: "",
+  };
+const [sections, setSections] = useState<Career[]>([emptyCareer]);
   const [uploading, setUploading] = useState(false);
   const api = process.env.NEXT_PUBLIC_BASE_URL || "https://cybrom.com";
 
   const addSection = () => {
-    setSections([...sections, { title: "", description: "", imageTop: "", imageBottom: "" }]);
+    setSections([
+      ...sections,
+      {
+        title: "",
+        description: "",
+        imageTop: "",
+        imageBottom: "",
+        slug: "",
+        role: "",
+      },
+    ]);
   };
-
+const slugify = (text: string) => {
+  return text
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+};
   const removeSection = (index: number) => {
     setSections(sections.filter((_, i) => i !== index));
   };
 
   const handleChange = (index: number, field: keyof Career, value: string) => {
-    const updated = [...sections];
-    updated[index][field] = value;
-    setSections(updated);
+    setSections((prev) =>
+      prev.map((career, i) => {
+        if (i !== index) return career;
+
+        const updated = {
+          ...career,
+          [field]: value,
+        };
+
+        // Automatically generate role + slug from title
+        if (field === "title") {
+          updated.role = value;
+          updated.slug = slugify(value);
+        }
+
+        return updated;
+      }),
+    );
   };
 
   // ⛅ Upload image to Cloudinary
@@ -57,23 +97,47 @@ export default function CareerFormPage() {
   };
 
   const router = useRouter();
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      await Promise.all(
-        sections.map((career) =>
-          axios.post(`${api}/api/homepage/careers`, career)
-        )
-      );
-      toast.success("Careers saved successfully!");
-      setSections([{ title: "", description: "", imageTop: "", imageBottom: "" }]);
-      router.push("/admin/homepage/careers");
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to save careers");
-    }
-  };
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   try {
+  //     await Promise.all(
+  //       sections.map((career) =>
+  //         axios.post(`${api}/api/homepage/careers`, career)
+  //       )
+  //     );
+  //     toast.success("Careers saved successfully!");
+  //     setSections([{ title: "", description: "", imageTop: "", imageBottom: "" }]);
+  //     router.push("/admin/homepage/careers");
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("Failed to save careers");
+  //   }
+  // };
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
+  try {
+    console.log("🚀 SUBMITTING CAREERS:", sections);
+
+    for (const [index, career] of sections.entries()) {
+      console.log(`📤 Saving Career ${index + 1}`, career);
+
+      const response = await axios.post("/api/homepage/careers", career);
+
+      console.log(`✅ Career ${index + 1} saved:`, response.data);
+    }
+
+    toast.success("Careers saved successfully!");
+
+    setSections([emptyCareer]);
+
+    router.push("/admin/homepage/careers");
+  } catch (error: any) {
+    console.error("❌ SAVE CAREER ERROR:", error?.response?.data || error);
+
+    toast.error(error?.response?.data?.error || "Failed to save careers");
+  }
+};
   return (
     <div className="max-w-full mx-auto py-3 p-3">
       <header>

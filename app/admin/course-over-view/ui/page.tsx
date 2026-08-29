@@ -24,32 +24,50 @@ import {
   RefreshCw,
   Sparkles,
 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function CourseOverViewUiPage() {
   const [data, setData] = useState<CourseTableItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [slugFilter, setSlugFilter] = useState("all");
+  const [subprogramFilter, setSubprogramFilter] = useState("all");
+const types = [
+  "all",
+  ...Array.from(
+    new Set(
+      data
+        .map((item) => item.type?.trim())
+        .filter((type): type is string => !!type),
+    ),
+  ),
+];
 
+
+const filteredData = data.filter((item) => {
+  const typeMatch = typeFilter === "all" || item.type === typeFilter;
+
+  const subprogramMatch =
+    subprogramFilter === "all" || item.subprogramTitle === subprogramFilter;
+
+  return typeMatch && subprogramMatch;
+});
   const fetchCourses = useCallback(async () => {
     try {
       setError(null);
       setLoading(true);
       const res = await axios.get("/api/courseschema");
       const raw = Array.isArray(res.data) ? res.data : [];
-      const mapped: CourseTableItem[] = raw.map((c: Record<string, unknown>) => {
-        const prog = c.program as { title?: string } | string | undefined;
-        const programTitle =
-          prog && typeof prog === "object" && prog.title != null
-            ? String(prog.title)
-            : "—";
-        return {
-          _id: String(c._id),
-          title: String(c.title ?? ""),
-          programTitle,
-          type: String(c.type ?? "—"),
-          duration: c.duration as CourseTableItem["duration"],
-        };
-      });
+     const mapped: CourseTableItem[] = raw.map((c: any) => ({
+       _id: String(c._id),
+       title: String(c.title ?? ""),
+       programTitle: String(c.programTitle ?? ""),
+       subprogramTitle: String(c.subprogramTitle ?? ""),
+       slug: String(c.slug ?? ""),
+       type: String(c.type ?? ""),
+       duration: c.duration,
+     }));
       setData(mapped);
     } catch (err: unknown) {
       const message =
@@ -66,12 +84,22 @@ export default function CourseOverViewUiPage() {
   useEffect(() => {
     fetchCourses();
   }, [fetchCourses]);
-
+const subprograms = [
+  "all",
+  ...Array.from(
+    new Set(
+      data
+        .map((item) => item.subprogramTitle?.trim())
+        .filter((v): v is string => !!v)
+    )
+  ),
+];
+console.log(subprograms)
   return (
     <div className="min-w-0 space-y-8 p-4 pb-12 md:p-6">
       <div
         className={cn(
-          "relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-primary/5 via-card to-card shadow-sm"
+          "relative overflow-hidden rounded-2xl border border-border/60 bg-gradient-to-br from-primary/5 via-card to-card shadow-sm",
         )}
       >
         <div
@@ -101,9 +129,9 @@ export default function CourseOverViewUiPage() {
                   Course schemas
                 </h1>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  Every row is a course overview configuration (type, duration blocks,
-                  linked program). Edit or delete from the table; create a new schema
-                  when you need another course type.
+                  Every row is a course overview configuration (type, duration
+                  blocks, linked program). Edit or delete from the table; create
+                  a new schema when you need another course type.
                 </p>
               </div>
             </div>
@@ -113,7 +141,9 @@ export default function CourseOverViewUiPage() {
             <CardHeader className="pb-2 pt-4">
               <CardTitle className="text-sm font-medium">Actions</CardTitle>
               <CardDescription>
-                {loading ? "Loading…" : `${data.length} course${data.length === 1 ? "" : "s"}`}
+                {loading
+                  ? "Loading…"
+                  : `${data.length} course${data.length === 1 ? "" : "s"}`}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-col gap-2 pb-4 pt-0">
@@ -156,7 +186,11 @@ export default function CourseOverViewUiPage() {
               <CardDescription className="text-destructive/90">
                 {error}
               </CardDescription>
-              <Button size="sm" variant="outline" onClick={() => fetchCourses()}>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => fetchCourses()}
+              >
                 Try again
               </Button>
             </div>
@@ -171,8 +205,8 @@ export default function CourseOverViewUiPage() {
             <div className="space-y-1">
               <p className="font-medium">No course schemas yet</p>
               <p className="max-w-sm text-sm text-muted-foreground">
-                Create your first course overview to attach duration, overview sections,
-                benefits, and tools.
+                Create your first course overview to attach duration, overview
+                sections, benefits, and tools.
               </p>
             </div>
             <Button asChild>
@@ -186,12 +220,61 @@ export default function CourseOverViewUiPage() {
       ) : (
         <div className="space-y-3">
           <div>
-            <h2 className="text-lg font-semibold tracking-tight">All courses</h2>
+            <h2 className="text-lg font-semibold tracking-tight">
+              All courses
+            </h2>
             <p className="text-sm text-muted-foreground">
-              Filter with search, sort columns, and use row actions to edit or remove.
+              Filter with search, sort columns, and use row actions to edit or
+              remove.
             </p>
+            <div className="flex flex-wrap gap-4 mb-4">
+              {/* <Select value={typeFilter} onValueChange={setTypeFilter}>
+          <SelectTrigger className="w-[220px]">
+            <SelectValue placeholder="Filter by Type" />
+          </SelectTrigger>
+
+          <SelectContent>
+            {types.map((type) => (
+              <SelectItem key={type} value={type}>
+                {type === "all" ? "All Types" : type}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select> */}
+
+              {/* <Select value={slugFilter} onValueChange={setSlugFilter}>
+          <SelectTrigger className="w-[220px]">
+            <SelectValue placeholder="Filter by Slug" />
+          </SelectTrigger>
+
+          <SelectContent>
+            {slugs.map((slug) => (
+              <SelectItem key={slug} value={slug}>
+                {slug === "all" ? "All Slugs" : slug}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select> */}
+              <Select
+                value={subprogramFilter}
+                onValueChange={setSubprogramFilter}
+              >
+                <SelectTrigger className="w-[220px]">
+                  <SelectValue placeholder="Filter by Subprogram" />
+                </SelectTrigger>
+
+                <SelectContent>
+                  {subprograms.map((subprogram) => (
+                    <SelectItem key={subprogram} value={subprogram}>
+                      {subprogram === "all" ? "All Subprograms" : subprogram}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-          <CourseTable data={data} onRefresh={fetchCourses} />
+          {/* <CourseTable data={data} onRefresh={fetchCourses} /> */}
+          <CourseTable data={filteredData} onRefresh={fetchCourses} />
         </div>
       )}
     </div>

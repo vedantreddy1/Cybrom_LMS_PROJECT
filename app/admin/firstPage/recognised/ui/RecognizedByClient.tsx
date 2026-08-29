@@ -122,9 +122,9 @@ const [open, setOpen] = useState(false);
 
   return (
     <>
-      <div className=" my-3">
+      <div className=" ">
         {/* Titles */}
-        <section className="text-center">
+        {/* <section className="text-center">
           <h2 className="text-2xl sm:text-3xl font-bold mb-2 text-center">
             <span >
 
@@ -139,7 +139,7 @@ const [open, setOpen] = useState(false);
           <p className="text-center justify-center text-[24px] font-['Montserrat'] tracking-wide">
             {data?.subtitle}
           </p>
-        </section>
+        </section> */}
 
         {/* Header */}
         <header

@@ -38,6 +38,7 @@ import Why_Cybrom from "@/components/main_section/whycybrom";
 import { TimelineDemo } from "@/components/TimelineDemo";
 // import EditorialBlogs from "../blogs/EditorialBlogs";
 import CourseUIServer from "../CourseDetails/CourseUiServer";
+import FooterWrapper from "@/app/admin/firstPage/footer/footer-wrapper";
 
 const VirtualTourClient = dynamic(
   () => import("@/components/firstPage/video-sections/VirtualTourClient"),
@@ -124,7 +125,7 @@ export default function TypeOverview({type, context}:TypeOverviewProps) {
           typeSlug={context?.typeSlug}
         />
 
-        <Footer />
+        <FooterWrapper />
       </main>
     </>
   );

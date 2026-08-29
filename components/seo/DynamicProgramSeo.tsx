@@ -12,14 +12,30 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 
 // ---------- Types ----------
-type TypeSlug = { title: string; slug: string };
-type Subprogram = { title: string; slug: string; types: TypeSlug[] };
-type ShorttermProgram = { title: string; slug: string };
+type TypeSlug = {
+  title: string;
+  slug: string;
+  urlslug?: string;
+};
+
+type ShorttermProgram = {
+  title: string;
+  slug: string;
+  urlslug: string;
+  description?: string;
+};
+
+type Subprogram = {
+  title: string;
+  slug: string;
+  types: TypeSlug[];
+  shorttermprograms: ShorttermProgram[];
+};
+
 type Program = {
   slug: string;
   title: string;
   subprograms: Subprogram[];
-  shorttermprograms: ShorttermProgram[];
 };
 
 // ---------- Props ----------
@@ -41,9 +57,9 @@ export default function DynamicProgramSeo({ control, programs }: Props) {
   );
 
   // Aggregate all shortterm programs across all programs
-  const allShortterms: ShorttermProgram[] = programs.flatMap(
-    (p) => p.shorttermprograms || []
-  );
+  // const allShortterms: ShorttermProgram[] = programs.flatMap(
+  //   (p) => p.shorttermprograms || []
+  // );
 
   return (
     <Card className="p-6 rounded-2xl shadow-md">
@@ -64,7 +80,8 @@ export default function DynamicProgramSeo({ control, programs }: Props) {
                   <SelectItem value="second">Second Page</SelectItem>
                   <SelectItem value="third">Third Page</SelectItem>
                   <SelectItem value="home">Home Page</SelectItem>
-                  <SelectItem value="other">Other</SelectItem> {/* ✅ New Option */}
+                  <SelectItem value="other">Other</SelectItem>{" "}
+                  {/* ✅ New Option */}
                 </SelectContent>
               </Select>
             )}
@@ -131,7 +148,38 @@ export default function DynamicProgramSeo({ control, programs }: Props) {
               />
             </div>
           )}
+        {/* Short-Term Program Dropdown */}
+        {(selectedPage === "second" || selectedPage === "third") &&
+          subprogramData &&
+          subprogramData.shorttermprograms?.length > 0 && (
+            <div className="w-50">
+              <Label>Select Short-Term Program</Label>
 
+              <Controller
+                control={control}
+                name="shorttermprogram"
+                render={({ field }) => (
+                  <Select value={field.value} onValueChange={field.onChange}>
+                    <SelectTrigger className="max-w-[200px] truncate">
+                      <SelectValue placeholder="Select Short-Term Program" />
+                    </SelectTrigger>
+
+                    <SelectContent>
+                      {subprogramData.shorttermprograms.map((short) => (
+                        <SelectItem
+                          key={short.slug}
+                          value={short.slug}
+                          className="max-w-[250px] truncate"
+                        >
+                          {short.title}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              />
+            </div>
+          )}
         {/* Type Dropdown */}
         {selectedPage === "third" && subprogramData && (
           <div className="w-50">
@@ -160,8 +208,6 @@ export default function DynamicProgramSeo({ control, programs }: Props) {
             />
           </div>
         )}
-
-  
       </CardContent>
     </Card>
   );

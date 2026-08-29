@@ -12,14 +12,30 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 
 // ---------- Types ----------
-type TypeSlug = { title: string; slug: string,urlslug:string };
-type Subprogram = { title: string; slug: string; types: TypeSlug[] };
-type ShorttermProgram = { title: string; slug: string };
+type TypeSlug = {
+  title: string;
+  slug: string;
+  urlslug: string;
+};
+
+type ShorttermProgram = {
+  title: string;
+  slug: string;
+  urlslug: string;
+  description?: string;
+};
+
+type Subprogram = {
+  title: string;
+  slug: string;
+  types: TypeSlug[];
+  shorttermprograms: ShorttermProgram[]; // ✅ NEW
+};
+
 type Program = {
   slug: string;
   title: string;
   subprograms: Subprogram[];
-  shorttermprograms: ShorttermProgram[];
 };
 
 // ---------- Props ----------

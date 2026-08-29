@@ -18,6 +18,7 @@ import Footer from "@/app/admin/firstPage/footer/page";
 import { apiUrl } from "@/lib/getBaseUrl";
 import EditorialBlogs from "../blogs/EditorialBlogs";
 import dynamic from "next/dynamic";
+import FooterWrapper from "@/app/admin/firstPage/footer/footer-wrapper";
 
 const OrbitGalleryClient = dynamic(
   () => import("@/app/admin/homepage/orbit/OrbitGalleryClient"),
@@ -152,7 +153,7 @@ export default async function SubprogramOverview({
         />
 
         {/* Footer */}
-        <Footer />
+        <FooterWrapper />
       </main>
     </>
   );

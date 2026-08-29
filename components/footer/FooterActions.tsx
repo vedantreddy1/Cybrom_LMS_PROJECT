@@ -25,7 +25,7 @@ export default function FooterActions({ id }: { id: string }) {
   return (
     <div className="flex gap-2">
       <Link href={`/admin/footer/edit/${id}`}>
-        <Button size="sm">EditS</Button>
+        <Button size="sm">Edit</Button>
       </Link>
       <Button size="sm" variant="destructive" onClick={handleDelete}>
         Delete

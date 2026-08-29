@@ -23,6 +23,7 @@ import Faq from "../Faq";
 import TestimonialUi from "../TestimonialUi";
 import RecognizedBy from "@/app/admin/firstPage/recognised/ui/page";
 import EditorialBlogs from "../blogs/EditorialBlogs";
+import FooterWrapper from "@/app/admin/firstPage/footer/footer-wrapper";
 
 
 interface ProgramOverviewProps {
@@ -57,7 +58,7 @@ export default function ProgramOverview({ program, content }: ProgramOverviewPro
         <Faq slug={program.slug} />
         <EditorialBlogs programSlug={program.slug} />
         
-        <Footer />
+        <FooterWrapper />
       </main>
     </section>
   );

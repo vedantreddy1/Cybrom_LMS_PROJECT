@@ -300,3 +300,83 @@
   scrollbar-width: thin;
   scrollbar-color: #fb923c transparent;
 }
+
+
+ /* STUDENTMARQUEECLEINT.jsx */
+
+ .marquee{
+overflow:hidden;
+mask-image:linear-gradient(
+90deg,
+transparent,
+black 8%,
+black 92%,
+transparent
+);
+}
+
+.track{
+display:flex;
+gap:28px;
+width:max-content;
+animation:scroll-left 45s linear infinite;
+}
+
+.reverse .track{
+animation:scroll-right 45s linear infinite;
+}
+
+.marquee:hover .track{
+animation-play-state:paused;
+}
+
+@keyframes scroll-left{
+
+from{
+transform:translateX(0);
+}
+
+to{
+transform:translateX(-33.333%);
+}
+
+}
+
+@keyframes scroll-right{
+
+from{
+transform:translateX(-33.333%);
+}
+
+to{
+transform:translateX(0);
+}
+
+}
+@keyframes orbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes orbit-reverse {
+  from {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbit 6s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-reverse 8s linear infinite;
+}

@@ -57,6 +57,7 @@ export type CourseDetailsDoc = {
   type?: string;
   typeId?: string;
   imageBanner?: string;
+  shorttermprogram?: string;
   courses?: CourseItem[];
 };
 
@@ -93,6 +94,7 @@ export default function CourseForm({ initialData, onSuccess }: Props) {
         subprogram: initialData?.subprogram ?? "",
         type: initialData?.type ?? "",
         typeId: initialData?.typeId ?? "",
+        shorttermprogram: initialData?.shorttermprogram ?? "",
         imageBanner: initialData?.imageBanner ?? "",
         courses:
           initialData?.courses && initialData.courses.length > 0

@@ -34,11 +34,26 @@ import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { Pencil, Plus } from "lucide-react";
 
+// interface Program {
+//   _id: string;
+//   title: string;
+// }
 interface Program {
   _id: string;
   title: string;
+  subprograms: {
+    title: string;
+    slug: string;
+  }[];
 }
-
+// interface ShortTermProgram {
+//   id: string;
+//   title: string;
+//   slug: string;
+//   urlslug: string;
+//   description?: string;
+//   programId: string;
+// }
 interface ShortTermProgram {
   id: string;
   title: string;
@@ -46,8 +61,8 @@ interface ShortTermProgram {
   urlslug: string;
   description?: string;
   programId: string;
+  subprogramSlug: string; // ADD
 }
-
 const emptyForm = (): Partial<ShortTermProgram> => ({});
 
 export default function ShortTermProgramsPage() {
@@ -96,7 +111,7 @@ export default function ShortTermProgramsPage() {
   }, []);
 
   const handleSubmit = async () => {
-    if (!form.title || !form.urlslug || !form.programId) {
+    if (!form.title || !form.urlslug || !form.programId || !form.subprogramSlug) {
       toast.error("Please fill all required fields");
       return;
     }
@@ -210,11 +225,20 @@ export default function ShortTermProgramsPage() {
             Short-term programs
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Link quick courses to a parent program. Use <strong className="font-medium text-foreground">Add short-term program</strong>{" "}
-            to create, or <strong className="font-medium text-foreground">Edit</strong> from the table. Title drives the internal slug.
+            Link quick courses to a parent program. Use{" "}
+            <strong className="font-medium text-foreground">
+              Add short-term program
+            </strong>{" "}
+            to create, or{" "}
+            <strong className="font-medium text-foreground">Edit</strong> from
+            the table. Title drives the internal slug.
           </p>
         </header>
-        <Button type="button" className="h-10 shrink-0 gap-2 self-start" onClick={openAddModal}>
+        <Button
+          type="button"
+          className="h-10 shrink-0 gap-2 self-start"
+          onClick={openAddModal}
+        >
           <Plus className="size-4" />
           Add short-term program
         </Button>
@@ -229,7 +253,9 @@ export default function ShortTermProgramsPage() {
       >
         <DialogContent className="flex max-h-[min(90vh,680px)] flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
           <DialogHeader className="shrink-0 border-b border-border bg-muted/40 px-6 py-4 text-left">
-            <DialogTitle>{isEditing ? "Edit short-term program" : "Add short-term program"}</DialogTitle>
+            <DialogTitle>
+              {isEditing ? "Edit short-term program" : "Add short-term program"}
+            </DialogTitle>
             <DialogDescription>
               {isEditing
                 ? "Update this entry and save. The API matches by entry id inside the parent program."
@@ -261,7 +287,9 @@ export default function ShortTermProgramsPage() {
                   </SelectTrigger>
                   <SelectContent>
                     {programs.length === 0 ? (
-                      <div className="px-2 py-3 text-sm text-muted-foreground">No programs found.</div>
+                      <div className="px-2 py-3 text-sm text-muted-foreground">
+                        No programs found.
+                      </div>
                     ) : (
                       programs.map((p) => (
                         <SelectItem key={p._id} value={p._id}>
@@ -273,9 +301,39 @@ export default function ShortTermProgramsPage() {
                 </Select>
                 {programLabel ? (
                   <p className="text-xs text-muted-foreground">
-                    Selected: <span className="font-medium text-foreground">{programLabel}</span>
+                    Selected:{" "}
+                    <span className="font-medium text-foreground">
+                      {programLabel}
+                    </span>
                   </p>
                 ) : null}
+              </div>
+              <div className="space-y-2">
+                <Label>Parent subprogram</Label>
+
+                <Select
+                  value={form.subprogramSlug || undefined}
+                  onValueChange={(value) =>
+                    setForm((prev) => ({
+                      ...prev,
+                      subprogramSlug: value,
+                    }))
+                  }
+                >
+                  <SelectTrigger className="h-10 w-full">
+                    <SelectValue placeholder="Select a subprogram" />
+                  </SelectTrigger>
+
+                  <SelectContent>
+                    {programs
+                      .find((p) => p._id === form.programId)
+                      ?.subprograms?.map((sub) => (
+                        <SelectItem key={sub.slug} value={sub.slug}>
+                          {sub.title}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="space-y-2">
@@ -291,7 +349,9 @@ export default function ShortTermProgramsPage() {
                 {form.slug ? (
                   <p className="text-xs text-muted-foreground">
                     Generated slug:{" "}
-                    <code className="rounded bg-muted px-1 py-0.5 font-mono">{form.slug}</code>
+                    <code className="rounded bg-muted px-1 py-0.5 font-mono">
+                      {form.slug}
+                    </code>
                   </p>
                 ) : null}
               </div>
@@ -306,7 +366,9 @@ export default function ShortTermProgramsPage() {
                   placeholder="winter-bootcamp"
                   className="h-10 font-mono text-sm"
                 />
-                <p className="text-xs text-muted-foreground">Used in URLs (lowercase, hyphens).</p>
+                <p className="text-xs text-muted-foreground">
+                  Used in URLs (lowercase, hyphens).
+                </p>
               </div>
 
               <div className="space-y-2">
@@ -326,10 +388,20 @@ export default function ShortTermProgramsPage() {
           <Separator />
 
           <DialogFooter className="shrink-0 gap-2 border-t border-border bg-muted/20 px-6 py-4 sm:justify-end">
-            <Button type="button" variant="outline" onClick={closeModal} disabled={loading}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={closeModal}
+              disabled={loading}
+            >
               Cancel
             </Button>
-            <Button type="button" className="min-w-[140px] gap-2" onClick={handleSubmit} disabled={loading}>
+            <Button
+              type="button"
+              className="min-w-[140px] gap-2"
+              onClick={handleSubmit}
+              disabled={loading}
+            >
               {loading ? (
                 "Saving…"
               ) : isEditing ? (
@@ -351,7 +423,9 @@ export default function ShortTermProgramsPage() {
       <Card className="overflow-hidden border-border/80 shadow-sm">
         <CardHeader className="space-y-1 border-b border-border bg-muted/40">
           <CardTitle className="text-lg">All short-term programs</CardTitle>
-          <CardDescription>{shortTerms.length} entries · search and columns below.</CardDescription>
+          <CardDescription>
+            {shortTerms.length} entries · search and columns below.
+          </CardDescription>
         </CardHeader>
         <CardContent className="pt-6">
           <DataTable

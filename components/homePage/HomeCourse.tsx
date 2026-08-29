@@ -9,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { CometCard } from "@/components/ui/comet-card";
 import Image from "next/image";
 
-export default  function ProgramsCourseUI({ programs }: { programs: any[] }) {
+export default function ProgramsCourseUI({ programs }: { programs: any[] }) {
   const router = useRouter();
   // const [data, setData] = useState<any[]>([]);
   const [activeTab, setActiveTab] = useState<"degrees" | "certifications">(
@@ -36,14 +36,20 @@ export default  function ProgramsCourseUI({ programs }: { programs: any[] }) {
 
   if (programs.length) {
     activePrograms = [
-      { title: "All", subprograms: programs.flatMap((p) => p.subprograms || []) },
+      {
+        title: "All",
+        subprograms: programs.flatMap((p) => p.subprograms || []),
+      },
       ...filteredData.map((p) => ({
         title: p.title,
         subprograms: p.subprograms || [],
         slug: p.slug,
       })),
     ];
-    activeItems = activePrograms[defaultProgramIndex]?.subprograms || [];
+    // activeItems = activePrograms[defaultProgramIndex]?.subprograms || [];
+    activeItems = (
+      activePrograms[defaultProgramIndex]?.subprograms || []
+    ).filter((p: any) => p?.imageUrl && p?.slug);
   }
 
   // Category scroll container ref (optional)

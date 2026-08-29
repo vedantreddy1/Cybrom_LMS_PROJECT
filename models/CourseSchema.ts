@@ -11,7 +11,7 @@ const CourseSchema = new Schema(
 imageURL: { type: String, required: false },
     program: { type: Schema.Types.ObjectId, ref: "Program", required: true },
 
-    typeId: { type: Schema.Types.ObjectId, required: false, unique: true,sparse: true },
+    typeId: { type: Schema.Types.ObjectId,ref:"Type", required: false, unique: true,sparse: true },
     type: { type: String, required: true, unique: true },
 
     // ⏳ Duration Section
