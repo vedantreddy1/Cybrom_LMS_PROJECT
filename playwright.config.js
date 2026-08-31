@@ -1,3 +1,28 @@
+// // // // const { defineConfig } = require("@playwright/test");
+
+// // // // module.exports = defineConfig({
+// // // //   testDir: "./tests/smoke",
+
+// // // //   timeout: 60_000,
+
+// // // //   workers: 1,
+
+// // // //   reporter: "list",
+
+// // // //   use: {
+// // // //     baseURL: process.env.PRE_DEPLOY_URL || "http://localhost:3000",
+
+// // // //     browserName: "chromium",
+
+// // // //     headless: true,
+
+// // // //     ignoreHTTPSErrors: true,
+
+// // // //     screenshot: "only-on-failure",
+
+// // // //     trace: "retain-on-failure",
+// // // //   },
+// // // // });
 // // // const { defineConfig } = require("@playwright/test");
 
 // // // module.exports = defineConfig({
@@ -10,7 +35,7 @@
 // // //   reporter: "list",
 
 // // //   use: {
-// // //     baseURL: process.env.PRE_DEPLOY_URL || "http://localhost:3000",
+// // //     baseURL: "http://127.0.0.1:3000",
 
 // // //     browserName: "chromium",
 
@@ -23,129 +48,130 @@
 // // //     trace: "retain-on-failure",
 // // //   },
 // // // });
-// // const { defineConfig } = require("@playwright/test");
+// // const { test, expect } = require("@playwright/test");
 
-// // module.exports = defineConfig({
-// //   testDir: "./tests/smoke",
+// // test.setTimeout(60_000);
 
-// //   timeout: 60_000,
+// // const routes = [
+// //   "/",
 
-// //   workers: 1,
+// //   // Add your known routes here initially.
+// //   // We will automate route discovery after this works.
+// // ];
 
-// //   reporter: "list",
+// // for (const route of routes) {
+// //   test(`scan ${route}`, async ({ page }) => {
+// //     const errors = [];
+// //     const failedRequests = [];
 
-// //   use: {
-// //     baseURL: "http://127.0.0.1:3000",
+// //     page.on("pageerror", (error) => {
+// //       errors.push({
+// //         type: "runtime",
+// //         message: error.message,
+// //       });
+// //     });
 
-// //     browserName: "chromium",
+// //     page.on("console", (message) => {
+// //       if (message.type() === "error") {
+// //         const text = message.text();
 
-// //     headless: true,
+// //         // Ignore known third-party/CSP noise for now.
+// //         if (
+// //           !text.includes("Content Security Policy") &&
+// //           !text.includes("facebook") &&
+// //           !text.includes("google")
+// //         ) {
+// //           errors.push({
+// //             type: "console",
+// //             message: text,
+// //           });
+// //         }
+// //       }
+// //     });
 
-// //     ignoreHTTPSErrors: true,
+// //     page.on("requestfailed", (request) => {
+// //       const url = request.url();
 
-// //     screenshot: "only-on-failure",
+// //       // Ignore external third-party resources.
+// //       if (
+// //         url.includes("facebook.com") ||
+// //         url.includes("google.com") ||
+// //         url.includes("googleapis.com") ||
+// //         url.includes("googletagmanager.com") ||
+// //         url.includes("cloudinary.com")
+// //       ) {
+// //         return;
+// //       }
 
-// //     trace: "retain-on-failure",
-// //   },
-// // });
-// const { test, expect } = require("@playwright/test");
+// //       failedRequests.push({
+// //         url,
+// //         error: request.failure()?.errorText || "Unknown",
+// //       });
+// //     });
 
-// test.setTimeout(60_000);
+// //     console.log(`\n🔍 Checking: ${route}`);
 
-// const routes = [
-//   "/",
+// //     const response = await page.goto(route, {
+// //       waitUntil: "domcontentloaded",
+// //       timeout: 30_000,
+// //     });
 
-//   // Add your known routes here initially.
-//   // We will automate route discovery after this works.
-// ];
+// //     expect(response, `No response received for ${route}`).not.toBeNull();
 
-// for (const route of routes) {
-//   test(`scan ${route}`, async ({ page }) => {
-//     const errors = [];
-//     const failedRequests = [];
+// //     const status = response.status();
 
-//     page.on("pageerror", (error) => {
-//       errors.push({
-//         type: "runtime",
-//         message: error.message,
-//       });
-//     });
+// //     console.log(`   HTTP ${status}`);
 
-//     page.on("console", (message) => {
-//       if (message.type() === "error") {
-//         const text = message.text();
+// //     expect(status, `${route} returned HTTP ${status}`).toBeLessThan(400);
 
-//         // Ignore known third-party/CSP noise for now.
-//         if (
-//           !text.includes("Content Security Policy") &&
-//           !text.includes("facebook") &&
-//           !text.includes("google")
-//         ) {
-//           errors.push({
-//             type: "console",
-//             message: text,
-//           });
-//         }
-//       }
-//     });
+// //     // Give React/Next.js a moment to finish rendering.
+// //     await page.waitForTimeout(1500);
 
-//     page.on("requestfailed", (request) => {
-//       const url = request.url();
+// //     // Check runtime errors.
+// //     expect(
+// //       errors,
+// //       `${route} produced runtime/console errors:\n${errors
+// //         .map((e) => `[${e.type}] ${e.message}`)
+// //         .join("\n")}`,
+// //     ).toHaveLength(0);
 
-//       // Ignore external third-party resources.
-//       if (
-//         url.includes("facebook.com") ||
-//         url.includes("google.com") ||
-//         url.includes("googleapis.com") ||
-//         url.includes("googletagmanager.com") ||
-//         url.includes("cloudinary.com")
-//       ) {
-//         return;
-//       }
+// //     // Check failed requests.
+// //     expect(
+// //       failedRequests,
+// //       `${route} produced failed requests:\n${failedRequests
+// //         .map((r) => `${r.url} → ${r.error}`)
+// //         .join("\n")}`,
+// //     ).toHaveLength(0);
 
-//       failedRequests.push({
-//         url,
-//         error: request.failure()?.errorText || "Unknown",
-//       });
-//     });
+// //     console.log(`   ✅ ${route}`);
+// //   });
+// // }
 
-//     console.log(`\n🔍 Checking: ${route}`);
+// const { defineConfig } = require("@playwright/test");
 
-//     const response = await page.goto(route, {
-//       waitUntil: "domcontentloaded",
-//       timeout: 30_000,
-//     });
+// module.exports = defineConfig({
+//   testDir: "./tests/smoke",
 
-//     expect(response, `No response received for ${route}`).not.toBeNull();
+//   timeout: 10 * 60 * 1000,
 
-//     const status = response.status();
+//   workers: 1,
 
-//     console.log(`   HTTP ${status}`);
+//   reporter: "list",
 
-//     expect(status, `${route} returned HTTP ${status}`).toBeLessThan(400);
+//   use: {
+//     baseURL: process.env.PRE_DEPLOY_URL || "http://localhost:3000",
 
-//     // Give React/Next.js a moment to finish rendering.
-//     await page.waitForTimeout(1500);
+//     browserName: "chromium",
 
-//     // Check runtime errors.
-//     expect(
-//       errors,
-//       `${route} produced runtime/console errors:\n${errors
-//         .map((e) => `[${e.type}] ${e.message}`)
-//         .join("\n")}`,
-//     ).toHaveLength(0);
+//     headless: true,
 
-//     // Check failed requests.
-//     expect(
-//       failedRequests,
-//       `${route} produced failed requests:\n${failedRequests
-//         .map((r) => `${r.url} → ${r.error}`)
-//         .join("\n")}`,
-//     ).toHaveLength(0);
+//     ignoreHTTPSErrors: true,
 
-//     console.log(`   ✅ ${route}`);
-//   });
-// }
+//     screenshot: "only-on-failure",
+
+//     trace: "retain-on-failure",
+//   },
+// });
 
 const { defineConfig } = require("@playwright/test");
 
@@ -170,5 +196,12 @@ module.exports = defineConfig({
     screenshot: "only-on-failure",
 
     trace: "retain-on-failure",
+  },
+
+  webServer: {
+    command: "npm run dev",
+    url: "http://localhost:3000",
+    reuseExistingServer: true,
+    timeout: 120 * 1000,
   },
 });

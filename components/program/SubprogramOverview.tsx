@@ -116,7 +116,7 @@ export default async function SubprogramOverview({
           </section>
         )}
         {/* Features Section */}
-        <FeaturesUI />
+        {/* <FeaturesUI /> */}
 
         {/* Alumni Section */}
         <AlumniData />
@@ -140,10 +140,10 @@ export default async function SubprogramOverview({
         <AdmissionProcessUIPage />
 
         {/* Smart Dashboard */}
-        <SmartDashboard />
+        {/* <SmartDashboard /> */}
 
         {/* Student Placements Carousel */}
-        <StudentPlacementsCarousel />
+        {/* <StudentPlacementsCarousel /> */}
 
         {/* FAQ */}
         <Faq slug={subprogram.slug} />

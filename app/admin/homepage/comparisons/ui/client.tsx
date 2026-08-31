@@ -88,14 +88,14 @@ const ClientComparisonPage = () => {
 
   return (
     <section className="p-3 m-4">
-      <TrueFocus
+      {/* <TrueFocus
         sentence="Competitors vs Cybrom"
         manualMode={true}
         blurAmount={5}
         borderColor="red"
         animationDuration={1}
         pauseBetweenAnimations={1}
-      />
+      /> */}
 
       <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-3">
         {loading

@@ -1119,7 +1119,7 @@ export default function CourseTabs({ slug, urlslug }: CourseviewProps) {
               tabId: mapped[0].id,
               tabTypeId: mapped[0].typeId,
             });
-            console.log(match);
+            // console.log(match);
             const courseType = c.type?.toString().toLowerCase();
             return (
               // (c.type &&

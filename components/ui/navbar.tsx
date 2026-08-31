@@ -1598,6 +1598,7 @@ export default function Navbar() {
 
   const selectedProgram = activeProgram ?? hoveredProgram;
   const selectedSubprogram = hoveredSubprogramType;
+  const shortTermPrograms = selectedSubprogram?.shorttermprograms ?? [];
   const isMoreMenu = selectedProgram?.slug === "more";
 
   const openProgramMenu = (program: Program) => {
@@ -1978,7 +1979,7 @@ export default function Navbar() {
                     </div>
                   )}
 
-                  {selectedSubprogram?.shorttermprograms?.length > 0 && (
+                  {/* {selectedSubprogram?.shorttermprograms?.length > 0 && (
                     <div className="mt-7 border-t border-slate-200 pt-6">
                       <div className="mb-4 flex items-center justify-between gap-3">
                         <div>
@@ -1994,12 +1995,13 @@ export default function Navbar() {
                         </div>
 
                         <span className="rounded-full border border-orange-100 bg-orange-50 px-2.5 py-1 text-[10px] font-bold text-orange-600">
-                          {selectedSubprogram?.shorttermprograms.length} programs
+                          {selectedSubprogram?.shorttermprograms?.length ?? 0}{" "}
+                          programs
                         </span>
                       </div>
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        {selectedSubprogram?.shorttermprograms.map(
+                        {selectedSubprogram?.shorttermprograms?.map(
                           (short: any) => (
                             <button
                               key={short.slug}
@@ -2039,6 +2041,68 @@ export default function Navbar() {
                             </button>
                           ),
                         )}
+                      </div>
+                    </div>
+                  )} */}
+                  {shortTermPrograms.length > 0 && (
+                    <div className="mt-7 border-t border-slate-200 pt-6">
+                      <div className="mb-4 flex items-center justify-between gap-3">
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+
+                            <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-orange-600">
+                              Short-Term
+                            </p>
+                          </div>
+
+                          <p className="mt-1 text-sm font-semibold text-slate-800">
+                            Quick skill programs
+                          </p>
+                        </div>
+
+                        <span className="rounded-full border border-orange-100 bg-orange-50 px-2.5 py-1 text-[10px] font-bold text-orange-600">
+                          {shortTermPrograms.length} programs
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        {shortTermPrograms.map((short: any) => (
+                          <button
+                            key={short.slug}
+                            type="button"
+                            onClick={() =>
+                              handleShortTermClick(selectedProgram!.slug, short)
+                            }
+                            className="group relative flex min-h-[82px] items-center gap-3 overflow-hidden rounded-2xl border border-orange-100 bg-gradient-to-br from-orange-50/70 via-white to-white p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-[0_10px_30px_rgba(249,115,22,0.10)]"
+                          >
+                            <span className="absolute left-0 top-0 h-full w-1 bg-orange-500 opacity-80 transition-all group-hover:w-1.5" />
+
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-orange-100 bg-white text-orange-600 shadow-sm">
+                              <ArrowRight size={16} />
+                            </span>
+
+                            <span className="min-w-0 flex-1">
+                              <span className="block truncate text-sm font-bold text-slate-900 transition-colors group-hover:text-orange-700">
+                                {short.title}
+                              </span>
+
+                              <span className="mt-1 block truncate text-xs leading-5 text-slate-500">
+                                {short.description ||
+                                  "Short-term skill program"}
+                              </span>
+                            </span>
+
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-slate-300 shadow-sm ring-1 ring-slate-100 transition-all group-hover:bg-orange-500 group-hover:text-white group-hover:ring-orange-500">
+                              {loadingPath ===
+                              `/${selectedProgram!.slug}/${short.urlslug}` ? (
+                                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                              ) : (
+                                <ChevronRight size={14} />
+                              )}
+                            </span>
+                          </button>
+                        ))}
                       </div>
                     </div>
                   )}

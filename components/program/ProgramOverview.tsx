@@ -52,7 +52,7 @@ export default function ProgramOverview({ program, content }: ProgramOverviewPro
         <SubprogramViewer slug={program.slug} />
         <TimelineDemo />
         <StudentPlacementsCarousel />
-        <SmartDashboard />
+        {/* <SmartDashboard /> */}
         <CertificateCard />
 
         <Faq slug={program.slug} />

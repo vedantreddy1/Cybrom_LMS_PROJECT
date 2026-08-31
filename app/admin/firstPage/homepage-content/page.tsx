@@ -167,7 +167,7 @@ export default function HomepageContentPage() {
       })),
       certificationNote: formData.certificationNote || "",
     };
-
+ 
     const method = id ? "PUT" : "POST";
     const url = id ? `/api/homepage-content/${id}` : `/api/homepage-content`;
 
